@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ticketing-test-${random.uuid};DB_CLOSE_DELAY=-1
+    hikari:
+      maximum-pool-size: 25
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: ZmFrZS1kZXYtc2VjcmV0LWtleS1kby1ub3QtdXNlLWluLXByb2R1Y3Rpb24tcGxlYXNlLXJlcGxhY2U=
+    access-token-ttl-minutes: 15
+    refresh-token-ttl-days: 7
+  rate-limit:
+    max-requests-per-minute: 100000

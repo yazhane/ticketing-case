@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: ticketing-api
+
+server:
+  port: 8082
+
+  datasource:
+    url: jdbc:h2:mem:ticketing;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  jwt:
+    # Dev-only secret. Override with APP_JWT_SECRET in any real environment.
+    secret: ${APP_JWT_SECRET:ZmFrZS1kZXYtc2VjcmV0LWtleS1kby1ub3QtdXNlLWluLXByb2R1Y3Rpb24tcGxlYXNlLXJlcGxhY2U=}
+    access-token-ttl-minutes: 15
+    refresh-token-ttl-days: 7
+  rate-limit:
+    max-requests-per-minute: 100
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
